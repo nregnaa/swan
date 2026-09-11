@@ -1,0 +1,66 @@
+\documentclass[11pt,oneside]{article}
+
+\usepackage[
+  paperwidth=148mm,
+  paperheight=210mm,
+  margin=22mm
+]{geometry}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{lmodern}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\Large}
+  {}
+  {0pt}
+  {\Large}
+\titlespacing*{\chapter}{0pt}{0pt}{2em}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\lstset{
+  backgroundcolor=\color{gray!10},
+  basicstyle=\ttfamily\small,
+  frame=single,
+  breaklines=true,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red}
+}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+
+{\Large STK2100 oblig 2\par}
+
+\vspace{1cm}
+
+{\normalsize Ngo, Quoc Vuong Bao\par}
+
+\vfill
+
+{\small \today\par}
+
+\end{titlepage}
+
+\end{document}
