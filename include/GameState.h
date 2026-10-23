@@ -4,9 +4,9 @@
 
 class GameState{
 	public:
-		GameState(Renderer& renderer) : renderer(renderer) {};
+		GameState(Renderer* renderer) : renderer(renderer) {};
 		
 		virtual void update(SDL_Event&);
 	protected:
-		Renderer& renderer;
-}
+		Renderer* renderer;
+};

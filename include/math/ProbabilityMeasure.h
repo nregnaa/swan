@@ -4,7 +4,10 @@
 
 template<typename T> class ProbabilityMeasure: public Measure<Set<T>, SetHash<T>>{
 	public:
-		ProbabilityMeasure(const Set<T>&, const Set<Set<T>, SetHash<T>>&);
+		explicit ProbabilityMeasure(const Set<T>&);
+		double operator()(const Set<T>& event) const;
+	private:
+		size_t m_count;
 };
 
 #include "ProbabilityMeasure.tpp"

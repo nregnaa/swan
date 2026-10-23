@@ -5,26 +5,24 @@
 
 class GameSaver: public GameState{
 	public:
-		GameSaver(Renderer& renderer) : GameState(renderer){
-			Sprite sprite("resources\swan.png");
+		GameSaver(Renderer* renderer) : GameState(renderer){
+			//Sprite sprite("resources\swan.png");
 
-			Swan swan = new Swan(sprite);
+			//Swan swan = new Swan(sprite);
 		}
 		~GameSaver(){
-			sprite.destroySprite();
+			//sprite.destroySprite();
 		}
-		void update(SDL_Event&);
-}
+		void update(SDL_Event& e);
+};
 
 void GameSaver::update(SDL_Event& e){
 	if(e.type==SDL_KEYDOWN){
 		case SDLK_ENTER:
-			break;
 		case SDLK_ESCAPE:
 			arg.type=SDL_QUIT;
-			break;
 	};
 
-	swan.update();
-	swan.render(renderer);
+	//swan.update();
+	//swan.render(renderer);
 };

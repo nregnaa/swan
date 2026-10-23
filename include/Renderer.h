@@ -5,17 +5,21 @@
 #include<SDL_image.h>
 
 class Renderer{
+
 	public:
-		Renderer(){
+
+		Renderer(SDL_Window* wind){
 			ren = SDL_CreateRenderer(wind, -1, SDL_RENDERER_ACCELERATED); 
 
 			SDL_SetRenderDrawColor(ren, 0xFF, 0xFF, 0xFF, 0xFF);
 		};
+
 		~Renderer(){
-			SDL_DestroyRenderer(ren); ren = NULL;
+			SDL_DestroyRenderer(ren); ren = nullptr;
 		};
 
 	private:
 
-		SDL_Renderer* ren=NULL;
-}
+		SDL_Renderer* ren=nullptr;
+
+};

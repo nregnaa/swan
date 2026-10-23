@@ -25,3 +25,4 @@ T SamplingFunction<T>::operator()(const double u) const{
 
     return *itr;
 }
+

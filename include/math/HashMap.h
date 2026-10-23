@@ -2,20 +2,22 @@
 
 #include"HashTable.h"
 
-template<typename T, typename K, typename Hash = std::hash<K>> class Map{
+template<typename K, typename T, typename Hash = std::hash<K>> class HashMap{
 	public:
-		void add(const T&, const K&);
+		void set(const K&, const T&);
 		void remove(const K&);
 		T* get(const K&);
 		const T* get(const K&) const;
+		size_t count() const;
+		size_t capacity() const;
 	private:
 		struct Pair{
-			T value;
 			K key;
+			T value;
 
 			Pair() = default;
 			Pair(const Pair&) = default;
-			Pair(const T& value, const K& key): value(value), key(key){}
+			Pair(const K& key, const T& value): key(key), value(value){}
 
 			bool operator==(const Pair& other) const{
 				return key == other.key;
@@ -31,4 +33,4 @@ template<typename T, typename K, typename Hash = std::hash<K>> class Map{
 		HashTable<Pair, PairHash> table;
 };
 
-#include "Map.tpp"
+#include "HashMap.tpp"

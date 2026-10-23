@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Set.h"
-#include "Map.h"
+#include "HashMap.h"
 
 template<typename T, typename Hash = std::hash<T>> class Measure{
 	public:
@@ -11,7 +11,7 @@ template<typename T, typename Hash = std::hash<T>> class Measure{
 	protected:
 		Measure() = default;
 
-		Map<double, T, Hash> measures;
+		HashMap<T, double, Hash> measures;
 };
 
 #include "Measure.tpp"

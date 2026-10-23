@@ -48,11 +48,31 @@ MeasurableSpace<T>::MeasurableSpace(Set<T> UnderlyingSet, Set<Set<T>, SetHash<T>
 };
 
 template<typename T>
+MeasurableSpace<T>::MeasurableSpace(Set<T> UnderlyingSet):
+	m_UnderlyingSet(UnderlyingSet),
+	m_AllSubsets(true)
+{}
+
+template<typename T>
+bool MeasurableSpace<T>::isMeasurable(const Set<T>& event) const{
+	if(m_AllSubsets){
+		for(const T& x : event)
+			if(!m_UnderlyingSet.has(x))
+				return false;
+		return true;
+	}
+	return m_SigmaAlgebra.has(event);
+}
+
+template<typename T>
 const Set<T>& MeasurableSpace<T>::UnderlyingSet() const{
 	return m_UnderlyingSet;
 };
 
 template<typename T>
 const Set<Set<T>, SetHash<T>>& MeasurableSpace<T>::SigmaAlgebra() const{
+	if(m_AllSubsets)
+		throw std::logic_error("Power set is represented implicitly");
+
 	return m_SigmaAlgebra;
 };
