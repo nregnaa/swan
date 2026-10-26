@@ -6,7 +6,7 @@
 #include "List.h"
 #include "MatrixConcepts.h"
 
-template<typename T, typename Tensor = HashTensor<T, 2>> 
+template<typename T, typename Tensor = DenseTensor<T, 2>> 
 requires TensorConcept<Tensor, T, 2>
 class Matrix{
 	public:

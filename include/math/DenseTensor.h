@@ -1,3 +1,6 @@
+#pragma once
+
+#include <vector>
 #include <cstddef>
 #include "TensorConcept.h"
 
@@ -6,12 +9,18 @@ class DenseTensor{
 	public:
 		DenseTensor(std::array<size_t, rank>);
 
-		size_t size();
-		T get(std::array<size_t, rank>);
-		void set(std::array<size_t, rank>, T);
+		size_t size() const;
+		T get(std::array<size_t, rank>) const;
+		void set(std::array<size_t, rank>, const T&);
 
 	private:
-		HashMap<size_t, T> m_tensor;
-}
+		std::vector<T> m_storage;
 
-static_assert(TensorConcept<DenseTensor<size_t>>, size_t)
+		std::array<size_t, rank> m_domain;
+
+		std::array<size_t, rank> m_strides;
+};
+
+#include "DenseTensor.tpp"
+
+static_assert(TensorConcept<DenseTensor<size_t, 3>, size_t, 3>);
