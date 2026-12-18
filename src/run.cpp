@@ -1,9 +1,11 @@
-#include"Window.h"
+#include "include/Application.h"
+#include "include/Window.h"
 
 int main(int argc, char* argv[]){
 
     //create instance
-    Window window;
+	Application app;
+    Window window(app);
 
     //SDL initialization
     if(SDL_Init(SDL_INIT_VIDEO)!=-1&&IMG_Init(IMG_INIT_PNG)){

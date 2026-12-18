@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 #include <sstream>
-#include "HashTensor.h"
+#include "DenseTensor.h"
 #include "MatrixConcepts.h"
 
 template<typename T, typename Tensor = DenseTensor<T, 2>> 
