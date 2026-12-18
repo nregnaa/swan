@@ -3,14 +3,12 @@
 #include <stdexcept>
 #include <sstream>
 #include "HashTensor.h"
-#include "List.h"
 #include "MatrixConcepts.h"
 
 template<typename T, typename Tensor = DenseTensor<T, 2>> 
 requires TensorConcept<Tensor, T, 2>
 class Matrix{
 	public:
-		Matrix(char, int);
 		Matrix(size_t, size_t);
 		Matrix(std::initializer_list<T> values);
 		Matrix(std::initializer_list<std::initializer_list<T>> values);

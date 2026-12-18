@@ -1,17 +1,6 @@
 
 template<typename T, typename Tensor>
 requires TensorConcept<Tensor, T, 2>
-Matrix<T, Tensor>::Matrix(char type, int size):
-    Matrix(static_cast<size_t>(size), static_cast<size_t>(size))
-{
-    if(type == 'i' || type == 'I'){
-        for(size_t i = 0; i < m_row_c; ++i)
-            set(i, i, T{1});
-    }
-}
-
-template<typename T, typename Tensor>
-requires TensorConcept<Tensor, T, 2>
 Matrix<T, Tensor>::Matrix(size_t rows, size_t columns):
     m_tensor(std::array<size_t, 2>{rows, columns}),
     m_row_c(rows),
@@ -32,24 +21,11 @@ Matrix<T, Tensor>::Matrix(std::initializer_list<T> values):
 template<typename T, typename Tensor>
 requires TensorConcept<Tensor, T, 2>
 Matrix<T, Tensor>::Matrix(std::initializer_list<std::initializer_list<T>> values):
-	Matrix(values.size(), [&]{
-		size_t columns = 1;
-		for(const auto &row : values){
-			if(row.size() > columns)
-				columns = row.size();
-		}
-		return columns;
-	}())
+	Matrix(other.rows(), other.columns())
 {
-	size_t i = 0;
-
-	for(const auto& row : values){
-		size_t j = 0;
-
-		for(const T& value : row)
-			set(i, j++, value);
-		i++;
-	}
+	for(size_t i = 0; i < rows(); i++)
+		for(size_t k = 0; i < columns(); k++)
+			set(i, k, get(i,k));
 }
 
 template<typename T, typename Tensor>
