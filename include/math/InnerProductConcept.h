@@ -2,6 +2,7 @@
 
 #include <concepts>
 #include <complex>
+#include <vector>
 
 template<std::floating_point T>
 constexpr T conjugate(T zeta) noexcept{

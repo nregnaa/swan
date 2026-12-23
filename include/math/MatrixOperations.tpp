@@ -21,7 +21,7 @@ bool hasNonzeroDiagonal(const Matrix<T, Tensor>& A, T tolerance){
 	return true;
 }
 
-template<typename T, typename Tensor = HashTensor<T, 2>>
+template<typename T, typename Tensor>
 requires TensorConcept<Tensor, T, 2> && requires{T{}; T{1};}
 Matrix<T, Tensor> identity(size_t n){
 	Matrix<T, Tensor> res(n,n);

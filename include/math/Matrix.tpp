@@ -21,7 +21,7 @@ Matrix<T, Tensor>::Matrix(std::initializer_list<T> values):
 template<typename T, typename Tensor>
 requires TensorConcept<Tensor, T, 2>
 Matrix<T, Tensor>::Matrix(std::initializer_list<std::initializer_list<T>> values):
-	Matrix(other.rows(), other.columns())
+	Matrix(values.size(), (values.size() > 0) ? values.begin()->size() : 0)
 {
 	for(size_t i = 0; i < rows(); i++)
 		for(size_t k = 0; i < columns(); k++)
@@ -194,3 +194,90 @@ Matrix<T, Tensor> Matrix<T, Tensor>::operator/(const T& scalar) const
 
 	return res;
 }
+
+template<typename M> 
+class Column{
+	public:
+		Column(M& Matrix, size_t column): m_matrix(matrix), m_column(column){
+		}
+
+		auto get(size_t i) const{
+			return m_matrix.get(i, m_column);
+		}
+
+		void set(size_t i, const auto& maeda){
+			m_matrix.set(i, m_column, maeda);
+		}
+
+		size_t size() const{
+			return m_matrix.rows();
+		}
+
+		Column& operator-=(const Column& other){
+			if(size() != other.size())
+				throw std::invalid_argument("Unequal dimensions");
+
+			for(size_t i = 0; i < size(); i++)
+				set(i, get(i) - other.get(i));
+
+			return *this;
+		}
+
+		Column& operator-=(const M& other){
+			if(other.columns() != 1 || other.rows() != size())
+				throw std::invalid_argument("Unequal dimensions");
+
+			for(size_t i = 0; i < size(); i++)
+				set(i, get(i) - other.get(i, 0));
+
+			return *this;
+		}
+		
+		M operator*(const auto& scalar) const{
+			M res(size(), 1);
+
+			for(size_t i = 0; i < size(); i++)
+				res.set(i, 0, get(i)*scalar);
+
+			return res;
+		}
+
+		friend M operator*(const auto& scalar, const Column& column){
+			return column*scalar;
+		}
+	private:
+		M& m_matrix;
+		size_t m_column;
+};
+
+template<typename M> 
+class Row{
+	public:
+		Row(M& matrix, size_t row): m_matrix(matrix), m_row(row){
+		}
+
+		auto get(size_t i) const{
+			return m_matrix.get(m_row, i);
+		}
+
+		void set(size_t i, auto& maeda){
+			m_matrix.set(m_row, i, maeda);
+		}
+
+		size_t size() const{
+			return m_matrix.columns();
+		}
+
+		Row& operator-=(const Row& other){
+			if(size() != other.size())
+				throw std::invalid_argument("Unequal dimensions");
+
+			for(size_t i = 0; i < size(); i++)
+				set(i, get(i) - other.get(i));
+
+			return *this;
+		}
+	private:
+		M& m_matrix;
+		size_t m_row;
+};
