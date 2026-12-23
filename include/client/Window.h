@@ -1,7 +1,6 @@
 #pragma once
 
-#include "State.h"
-#include "GameSaver.h"
+#include "Application.h"
 
 class Window{
 

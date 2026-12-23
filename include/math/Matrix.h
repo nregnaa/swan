@@ -38,4 +38,4 @@ class Matrix{
 };
 
 #include "Matrix.tpp"
-#include "MatrixFunctions.tpp"
+#include "MatrixOperations.tpp"

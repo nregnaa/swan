@@ -1,7 +1,7 @@
 #pragma once
 
 #include <stdexcept>
-#include "ProbabilitySpace.h"
+#include "math/ProbabilitySpace.h"
 
 template<typename T> class SamplingFunction{
 	public:

@@ -1,18 +1,27 @@
 #pragma once
 
 #include <concepts>
-#include "WeightConcepts.h"
+#include <complex>
 
-template<typename InnerProduct, typename Tensor, typename W, typename T>
-concept InnerProductConcept = MultivariableOrScalar<W, Tensor> && requires(
-	const InnerProduct product,
-	const T& zeta,
-	const T& x,
-	W weight
-){
-	InnerProduct(weight);
-	
-	{product(zeta, x)} -> std::same_as<T>;
-	{product(zeta)} -> std::same_as<T>;
+template<std::floating_point T>
+constexpr T conjugate(T zeta) noexcept{
+	return zeta;
 };
 
+template<std::floating_point T>
+constexpr std::complex<T> conjugate(const std::complex<T>& zeta) noexcept{
+	return std::conj(zeta);
+};
+
+template<typename Product, typename T>
+concept InnerProductConcept = requires(
+	const Product& product,
+	const T& zeta,
+	const T& x
+){
+	typename Product::scalar_type;
+	typename Product::real_type;
+	
+	{product(zeta)} -> std::same_as<typename Product::scalar_type>;
+	{conjugate(product(zeta, x))} -> std::same_as<typename Product::scalar_type>;
+};
