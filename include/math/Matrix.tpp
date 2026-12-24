@@ -23,9 +23,16 @@ requires TensorConcept<Tensor, T, 2>
 Matrix<T, Tensor>::Matrix(std::initializer_list<std::initializer_list<T>> values):
 	Matrix(values.size(), (values.size() > 0) ? values.begin()->size() : 0)
 {
-	for(size_t i = 0; i < rows(); i++)
-		for(size_t k = 0; i < columns(); k++)
-			set(i, k, get(i,k));
+	size_t n = 0;
+
+	for(const auto& row : values){
+		size_t m = 0;
+
+		for(const auto& val : row)
+			set(n, m++, val);
+		
+		n++;
+	}
 }
 
 template<typename T, typename Tensor>
@@ -198,7 +205,7 @@ Matrix<T, Tensor> Matrix<T, Tensor>::operator/(const T& scalar) const
 template<typename M> 
 class Column{
 	public:
-		Column(M& Matrix, size_t column): m_matrix(matrix), m_column(column){
+		Column(M& matrix, size_t column): m_matrix(matrix), m_column(column){
 		}
 
 		auto get(size_t i) const{

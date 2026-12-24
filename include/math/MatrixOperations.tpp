@@ -15,8 +15,8 @@ bool hasNonzeroDiagonal(const Matrix<T, Tensor>& A, T tolerance){
 		n = A.rows();
 	else
 		n = A.columns();
-	for(int i = 0; i < n; i++){
-		if(A.get(n,n) <= tolerance)
+	for(int i = 0; i < n; i++)
+		if(A.get(i,i) <= tolerance)
 			return false;
 	return true;
 }

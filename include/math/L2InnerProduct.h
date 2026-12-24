@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include <InnerProductConcept.h>
+#include "InnerProductConcept.h"
 
 template<typename T, typename K>
 class L2InnerProduct{
