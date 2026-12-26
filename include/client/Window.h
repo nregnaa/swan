@@ -1,26 +1,31 @@
 #pragma once
 
-#include "ApplicationConcept.h"
-#include "StateConcept.h"
-#include "RendererConcept.h"
+#include <memory>
+#include <concepts>
+#include "applications/ApplicationConcept.h"
+#include "View.h"
 
-template<ApplicationConcept Application, StateConcept State, typename Renderer>
-requires RendererConcept<Renderer, typename State::Snapshot> && std::constructible_from<State, Application&>
+template<ApplicationConcept Application>
 class Window{
 
 	public:
 
-		Window(const Application&); 
+		Window(Application&); 
 
 		bool init();
 		void update(SDL_Event&);
 		void render();
 		void close();
+
+		template<std::derived_from<View> V>
+		requires std::constructible_from<V, Application&>
+		void switchView(){
+			activeView = std::make_unique<V>(app);
+		}
 	
 	private:
 		Application& app;
-		State state;
-		Renderer renderer;
+		std::unique_ptr<View> activeView;
 
 		SDL_Window* wind = nullptr;
 		SDL_Renderer* ren = nullptr;

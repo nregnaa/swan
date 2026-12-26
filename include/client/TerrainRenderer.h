@@ -4,9 +4,16 @@
 #include <SDL.h>
 #include <vector>
 #include <stdexcept>
-#include "TerrainObserver.h"
 #include "RendererConcept.h"
 #include "math/DenseTensor.h"
+#include "TerrainSnapshot.h"
+
+double scaleX = 11.0;
+double scaleZ = 5.5;
+double scaleHeight = 7.0;
+
+double originX = 480;
+double originY = 87;
 
 class TerrainRenderer{
 	public:
@@ -19,9 +26,7 @@ class TerrainRenderer{
 			generateMesh();
 		};
 
-		void draw(SDL_Renderer& ren, const TerrainObserver<StochasticTerrain>::Snapshot& snapshot){
-			const auto& terrain = snapshot.Context;
-
+		void draw(SDL_Renderer& ren, const TerrainSnapshot& snapshot){
 			updateVerticles(snapshot);
 
 			if(SDL_RenderGeometry(&ren, nullptr, verticles.data(), static_cast<int>(verticles.size()), indices.data(), static_cast<int>(indices.size())) < 0)
@@ -29,12 +34,12 @@ class TerrainRenderer{
 		};
 	private:
 		SDL_FPoint project(double x, double y, double z) const{
-			return{static_cast<float>((x - z)*9 + 500),
-					static_cast<float>((x + z)*4 - y*scale + 150)
+			return{static_cast<float>((x - z)*scaleX + originX),
+					static_cast<float>((x + z)*scaleZ - y*scaleHeight + originY)
 			};
 		}
 
-		void updateVerticles(const TerrainObserver<StochasticTerrain>::Snapshot& snapshot){
+		void updateVerticles(const TerrainSnapshot& snapshot){
 			for(size_t i = 0; i < rows; i++)
 				for(size_t j = 0; j < columns; j++){
 					double height = snapshot.Context.get(i, j);
@@ -95,4 +100,4 @@ class TerrainRenderer{
 		double scale = 10.0;
 };
 
-static_assert(RendererConcept<TerrainRenderer, TerrainObserver<StochasticTerrain>::Snapshot>);
+static_assert(RendererConcept<TerrainRenderer, TerrainSnapshot>);

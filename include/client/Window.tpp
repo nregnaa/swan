@@ -1,33 +1,49 @@
 
-Window::Window(const Application& app):
-	app(app),
-	state(app)
+template<ApplicationConcept Application>
+Window<Application>::Window(Application& app):
+	app(app)
 {}
 
-bool Window::init(){
+template<ApplicationConcept Application>
+bool Window<Application>::init(){
 	wind = SDL_CreateWindow("Ain't so", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 
-							391, 294, SDL_WINDOW_SHOWN);
+							960, 540, SDL_WINDOW_SHOWN);
+	if(!wind)
+		return false;
+
+
 	ren = SDL_CreateRenderer(wind, -1, SDL_RENDERER_ACCELERATED);
-	SDL_SetRenderDrawColor(ren, 0xFF, 0xFF, 0xFF, 0xFF);
+	if(!ren){
+		SDL_DestroyWindow(wind); wind = nullptr;
+		return false;
+	}
 
-	if(wind!=nullptr&&ren!=nullptr&&mode!=nullptr) return true; else return false;
-
-	Matrix<double> terrain = state.snapshot.Context.();
-	Renderer = TerrainRenderer(terrain.rows(), terrain.columns());
+	SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
 
 	return true;
 };
 
-void Window::update(){
+template<ApplicationConcept Application>
+void Window<Application>::update(SDL_Event& event){
+	if(activeView)
+		activeView->handleEvent(event);
 };
 
-void Window::render(){
+template<ApplicationConcept Application>
+void Window<Application>::render(){
+	SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
 	SDL_RenderClear(ren);
-	Renderer.draw(*ren, state.snapshot);
+
+	if(activeView)
+		activeView->render(*ren);
+
 	SDL_RenderPresent(ren);
 };
 
-void Window::close(){
-	SDL_DestroyWindow(wind); wind = nullptr;
+template<ApplicationConcept Application>
+void Window<Application>::close(){
+	activeView.reset();
+
 	SDL_DestroyRenderer(ren); ren = nullptr;
+	SDL_DestroyWindow(wind); wind = nullptr;
 };
