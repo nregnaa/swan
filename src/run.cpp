@@ -20,14 +20,16 @@ int main(int argc, char* argv[]){
 	SDL_Event event;
 	while(run){
 
+		app.update();
+
         //updates window surface
 		while(SDL_PollEvent(&event)!=0){
 			if(event.type == SDL_QUIT)
 				run = false;
+			window.update(event);
 		}
-
-		app.update();
-		window.update(event);
+		
+		window.render();
 
 	}
 

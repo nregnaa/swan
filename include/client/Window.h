@@ -5,14 +5,16 @@
 #include "RendererConcept.h"
 
 template<ApplicationConcept Application, StateConcept State, typename Renderer>
-requires RendererConcept<Renderer, typename State::Snapshot> && std::same_as<Application, typename State::Application>
+requires RendererConcept<Renderer, typename State::Snapshot> && std::constructible_from<State, Application&>
 class Window{
 
 	public:
 
-		Window(const Application&);
+		Window(const Application&); 
 
-		bool init(), update(SDL_Event&);
+		bool init();
+		void update(SDL_Event&);
+		void render();
 		void close();
 	
 	private:

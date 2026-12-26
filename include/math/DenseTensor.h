@@ -15,6 +15,12 @@ class DenseTensor{
 		T get(std::array<size_t, rank>) const;
 		void set(std::array<size_t, rank>, const T&);
 
+		size_t offset(std::array<size_t, rank> index) const;
+
+		T* data() noexcept;
+
+		const T* data() const noexcept;
+
 	private:
 		void guard(const std::array<size_t, rank>& index) const {
 			for(size_t i = 0; i < rank; i++){

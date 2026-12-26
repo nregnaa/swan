@@ -1,7 +1,7 @@
 
 Window::Window(const Application& app):
-	app(app)
-	state(TerrainObserver())
+	app(app),
+	state(app)
 {}
 
 bool Window::init(){
@@ -11,15 +11,23 @@ bool Window::init(){
 	SDL_SetRenderDrawColor(ren, 0xFF, 0xFF, 0xFF, 0xFF);
 
 	if(wind!=nullptr&&ren!=nullptr&&mode!=nullptr) return true; else return false;
+
+	Matrix<double> terrain = state.snapshot.Context.();
+	Renderer = TerrainRenderer(terrain.rows(), terrain.columns());
+
+	return true;
 };
 
-bool Window::update(SDL_Event& arg){
-	return true;
+void Window::update(){
+};
+
+void Window::render(){
+	SDL_RenderClear(ren);
+	Renderer.draw(*ren, state.snapshot);
+	SDL_RenderPresent(ren);
 };
 
 void Window::close(){
 	SDL_DestroyWindow(wind); wind = nullptr;
 	SDL_DestroyRenderer(ren); ren = nullptr;
-
-	delete mode; mode = nullptr;
 };

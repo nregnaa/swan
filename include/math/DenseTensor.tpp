@@ -25,24 +25,40 @@ size_t DenseTensor<T, rank>::size() const{
 
 template<typename T, size_t rank>
 T DenseTensor<T, rank>::get(std::array<size_t, rank> index) const{
-	guard(index);
-
-	size_t offset = 0;
-
-	for(size_t i = 0; i < index.size(); i++)
-		offset += m_strides[i]*index[i];
-
-	return m_storage[offset];
+	return m_storage[offset(index)];
 };
 
 template<typename T, size_t rank>
 void DenseTensor<T, rank>::set(std::array<size_t, rank> index, const T& element){
+	m_storage[offset(index)] = element;
+};
+
+template<typename T, size_t rank>
+size_t DenseTensor<T, rank>::offset(std::array<size_t, rank> index) const{
 	guard(index);
 
 	size_t offset = 0;
 
 	for(size_t i = 0; i < index.size(); i++)
 		offset += m_strides[i]*index[i];
-
-	m_storage[offset] = element;
+	
+	return offset;
 };
+
+template<typename T, size_t rank>
+T* DenseTensor<T, rank>::data() noexcept{
+	return m_storage.data();
+};
+
+template<typename T, size_t rank>
+const T* DenseTensor<T, rank>::data() const noexcept{
+	return m_storage.data();
+};
+
+
+
+
+
+
+
+

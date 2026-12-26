@@ -3,21 +3,24 @@
 #include "applications/StochasticTerrain.h"
 
 template<ApplicationConcept Application>
-class TerrainObserver {
-public:
-    struct Snapshot{
-        std::uint64_t step;
-        Matrix<double> Context; 
-		size_t levels;
-    };
+class TerrainObserver{
+	public:
+		explicit TerrainObserver(Application& app):
+    		app(app)
+		{}
 
-    bool init(){ 
-		return true; 
-	}
-    Snapshot snapshot(const Application& app) const{
-        return {app.step(), app.getTerrain(), app.levels()};
-    }
-    void close(){}
+    	struct Snapshot{
+        	std::uint64_t step;
+        	Matrix<double> Context; 
+			size_t levels;
+    	};
+
+    	Snapshot snapshot() const{
+        	return {app.step(), app.getTerrain(), app.levels()};
+    	}
+
+	private:
+		const Application& app;
 };
 
-static_assert(StateConcept<TerrainObserver>);
+static_assert(StateConcept<TerrainObserver<StochasticTerrain>>);
