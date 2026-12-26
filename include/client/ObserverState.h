@@ -3,13 +3,12 @@
 #include <StateConcept.h>
 #include <vector>
 #include "math/Matrix.h"
-#include "Creature.h"
 
 class ObserverState{
 	public:
 		struct Snapshot{
 			std::uint64_t step;
-			Matrix<uint8_t> terrain;
+			Matrix<uint8_t> Context;
 		};
 
 		bool init();

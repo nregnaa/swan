@@ -1,6 +1,7 @@
 
 Window::Window(const Application& app):
 	app(app)
+	state(TerrainObserver())
 {}
 
 bool Window::init(){
@@ -9,14 +10,10 @@ bool Window::init(){
 	ren = SDL_CreateRenderer(wind, -1, SDL_RENDERER_ACCELERATED);
 	SDL_SetRenderDrawColor(ren, 0xFF, 0xFF, 0xFF, 0xFF);
 
-	mode = new GameSaver(renderer);
-
 	if(wind!=nullptr&&ren!=nullptr&&mode!=nullptr) return true; else return false;
 };
 
 bool Window::update(SDL_Event& arg){
-	mode->update(arg);
-	
 	return true;
 };
 

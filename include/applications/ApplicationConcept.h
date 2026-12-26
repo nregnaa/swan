@@ -1,7 +1,7 @@
 #pragma once
-
 #include <concepts>
-#include "math/Matrix.h"
 
-concept Application requires(){
-}
+template<typename App>
+concept ApplicationConcept = requires(App& app){
+    {app.update()} -> std::same_as<void>;
+};

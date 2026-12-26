@@ -1,7 +1,11 @@
 #pragma once
 
-#include "Application.h"
+#include "ApplicationConcept.h"
+#include "StateConcept.h"
+#include "RendererConcept.h"
 
+template<ApplicationConcept Application, StateConcept State, typename Renderer>
+requires RendererConcept<Renderer, typename State::Snapshot> && std::same_as<Application, typename State::Application>
 class Window{
 
 	public:
@@ -13,6 +17,8 @@ class Window{
 	
 	private:
 		Application& app;
+		State state;
+		Renderer renderer;
 
 		SDL_Window* wind = nullptr;
 		SDL_Renderer* ren = nullptr;

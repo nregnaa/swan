@@ -9,6 +9,34 @@ Matrix<T, Tensor>::Matrix(size_t rows, size_t columns):
 
 template<typename T, typename Tensor>
 requires TensorConcept<Tensor, T, 2>
+Matrix<T, Tensor>::Matrix(const std::vector<T>& values):
+	Matrix(values.size(), size_t{1})
+{
+	size_t i = 0;
+
+	for(const T& value : values)
+		set(i++, 0, value);
+}
+
+template<typename T, typename Tensor>
+requires TensorConcept<Tensor, T, 2>
+Matrix<T, Tensor>::Matrix(const std::vector<std::vector<T>>& values):
+	Matrix(values.size(), (values.size() > 0) ? values.begin()->size() : 0)
+{
+	size_t n = 0;
+
+	for(const auto& row : values){
+		size_t m = 0;
+
+		for(const auto& val : row)
+			set(n, m++, val);
+		
+		n++;
+	}
+}
+
+template<typename T, typename Tensor>
+requires TensorConcept<Tensor, T, 2>
 Matrix<T, Tensor>::Matrix(std::initializer_list<T> values):
 	Matrix(values.size(), size_t{1})
 {

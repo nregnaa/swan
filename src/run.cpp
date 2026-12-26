@@ -4,7 +4,8 @@
 int main(int argc, char* argv[]){
 
     //create instance
-	Application app; Window window(app);
+	StochasticTerrain app(100, 100);
+	Window<StochasticTerrain, TerrainObserver, TerrainRenderer> window(app);
 
     //SDL initialization
     if(SDL_Init(SDL_INIT_VIDEO)!=-1&&IMG_Init(IMG_INIT_PNG)){
@@ -15,12 +16,18 @@ int main(int argc, char* argv[]){
     }
 
     //game loop
-	for(SDL_Event event; event.type!=SDL_QUIT;){
+	bool run = true;
+	SDL_Event event;
+	while(run){
 
         //updates window surface
 		while(SDL_PollEvent(&event)!=0){
-			window.update(event);
+			if(event.type == SDL_QUIT)
+				run = false;
 		}
+
+		app.update();
+		window.update(event);
 
 	}
 

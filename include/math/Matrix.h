@@ -10,6 +10,8 @@ requires TensorConcept<Tensor, T, 2>
 class Matrix{
 	public:
 		Matrix(size_t, size_t);
+		Matrix(const std::vector<T>& values);
+		Matrix(const std::vector<std::vector<T>>& values);
 		Matrix(std::initializer_list<T> values);
 		Matrix(std::initializer_list<std::initializer_list<T>> values);
 		
